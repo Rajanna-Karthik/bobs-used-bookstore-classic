@@ -1,5 +1,6 @@
-﻿@using Bookstore.Domain.Orders;
+@using Bookstore.Domain.Orders;
 @using Bookstore.Web.Helpers;
+@using Microsoft.AspNetCore.Mvc.Rendering
 
 @model Bookstore.Web.Areas.Admin.Models.Orders.OrderIndexViewModel
 
@@ -14,7 +15,14 @@
         <form class="row row-cols-lg-auto g-3 align-items-center" method="get">
             <div class="col-12">
                 <label class="visually-hidden" for="OrderStatusSelect">Reference data type</label>
-                @Html.EnumDropDownListFor(a => a.Filters.OrderStatusFilter, "All Order Statuses", new { @class = "form-select" })
+                @Html.DropDownListFor(a => a.Filters.OrderStatusFilter, new List<SelectListItem>
+{
+    new SelectListItem { Text = "All Order Statuses", Value = "" },
+    new SelectListItem { Text = OrderStatus.Pending.ToString(), Value = OrderStatus.Pending.ToString() },
+    new SelectListItem { Text = OrderStatus.Shipped.ToString(), Value = OrderStatus.Shipped.ToString() },
+    new SelectListItem { Text = OrderStatus.Delivered.ToString(), Value = OrderStatus.Delivered.ToString() },
+    new SelectListItem { Text = OrderStatus.Cancelled.ToString(), Value = OrderStatus.Cancelled.ToString() }
+}, null, new { @class = "form-select" })
             </div>
             <div class="col-12">
                 <label class="visually-hidden" for="OrderStatusSelect">Order date from</label>
