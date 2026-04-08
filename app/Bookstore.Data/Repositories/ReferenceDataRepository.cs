@@ -2,9 +2,9 @@
 using Bookstore.Domain.Books;
 using Bookstore.Domain.ReferenceData;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bookstore.Data.Repositories
 {
@@ -19,7 +19,7 @@ namespace Bookstore.Data.Repositories
 
         async Task IReferenceDataRepository.AddAsync(ReferenceDataItem item)
         {
-            await Task.Run(() => dbContext.ReferenceData.Add(item));
+            await dbContext.ReferenceData.AddAsync(item);
         }
 
         async Task<ReferenceDataItem> IReferenceDataRepository.GetAsync(int id)
