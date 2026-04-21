@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 
@@ -15,9 +15,9 @@ namespace BobsBookstoreClassic.Data
 
         private BookstoreConfiguration()
         {
-            foreach (string key in ConfigurationManager.AppSettings)
+            foreach (string key in System.Configuration.ConfigurationManager.AppSettings)
             {
-                _appSettings[key] = ConfigurationManager.AppSettings[key];
+                _appSettings[key] = System.Configuration.ConfigurationManager.AppSettings[key];
 
                 if (Environment.GetEnvironmentVariable(key) != null)
                 {
@@ -25,7 +25,7 @@ namespace BobsBookstoreClassic.Data
                 }
             }
 
-            foreach (ConnectionStringSettings connectionStringSettings in ConfigurationManager.ConnectionStrings)
+            foreach (System.Configuration.ConnectionStringSettings connectionStringSettings in System.Configuration.ConfigurationManager.ConnectionStrings)
             {
                 _connectionStrings[connectionStringSettings.Name] = connectionStringSettings.ConnectionString;
 
