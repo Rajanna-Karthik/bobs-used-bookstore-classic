@@ -1,0 +1,42 @@
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand">
+                <a asp-action="Index" asp-controller="Home" class="navbar-brand">Bob's Used Books</a>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                <ul class="navbar-nav flex-grow-1">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a asp-action="Index" asp-controller="Orders" class="nav-link text-dark">My Orders</a>
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <a asp-action="Index" asp-controller="Search" class="nav-link text-dark">Search</a>
+                    </li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a asp-action="Index" asp-controller="Resale" class="nav-link text-dark">Resell my Books</a>
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <a asp-action="Index" asp-controller="Wishlist" class="nav-link text-dark">Wish List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-action="Index" asp-controller="ShoppingCart" class="nav-link text-dark">Cart</a>
+                    </li>
+                </ul>
+            </div>
+
+            <partial name="_LoginPartial" />
+        </div>
+    </nav>
+</header>
